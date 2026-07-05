@@ -1,19 +1,11 @@
-// ---------------------------------------------------------------------------
-// Hotel Booking — visual identity
-//
-// Clean, light SaaS form: soft periwinkle page background, a single white
-// rounded card, bold sans-serif labels, thin-bordered inputs, red required
-// marks, and simple outline radios — matching the supplied reference design.
-// ---------------------------------------------------------------------------
 
-// Tokens ----------------------------------------------------------------
-$page-bg: #E4EAF7;      // soft periwinkle backdrop
+$page-bg: #E4EAF7;     
 $card: #FFFFFF;
-$ink: #1F2430;           // headings, primary text
-$ink-soft: #6B7488;      // secondary text, hints
+$ink: #1F2430;          
+$ink-soft: #6B7488;     
 $border: #DCE1EC;
 $border-focus: #97A6D9;
-$primary: #2F3B66;       // deep indigo — buttons, active states
+$primary: #2F3B66;      
 $primary-soft: #EEF1FB;
 $required: #E14545;
 $success: #1E8A63;
@@ -84,7 +76,6 @@ $font-display: "Inter", system-ui, sans-serif;
   font-weight: 500;
 }
 
-// Stepper ----------------------------------------------------------------
 .hb-stepper {
   display: flex;
   align-items: center;
@@ -174,7 +165,6 @@ $font-display: "Inter", system-ui, sans-serif;
   margin: 0 10px;
 }
 
-// Card shell shared by all steps ---------------------------------------------
 .hb-card,
 .hb-form-card {
   background: $card;
@@ -207,7 +197,6 @@ $font-display: "Inter", system-ui, sans-serif;
   border-style: dashed;
 }
 
-// Step 1 form card -----------------------------------------------------------
 .hb-form-card {
   position: relative;
   padding: 34px 34px 30px;
@@ -305,7 +294,6 @@ $font-display: "Inter", system-ui, sans-serif;
   font-weight: 600;
 }
 
-// Radio list (board type) ------------------------------------------------------
 .hb-radio-list {
   display: flex;
   flex-direction: column;
@@ -393,7 +381,6 @@ $font-display: "Inter", system-ui, sans-serif;
   line-height: 1.4;
 }
 
-// Footer bar ----------------------------------------------------------------
 .hb-footer {
   display: flex;
   align-items: center;
@@ -475,7 +462,6 @@ $font-display: "Inter", system-ui, sans-serif;
   }
 }
 
-// Saved trips list -------------------------------------------------------------
 .hb-saved-list {
   list-style: none;
   margin: 0;
@@ -535,7 +521,6 @@ $font-display: "Inter", system-ui, sans-serif;
   }
 }
 
-// Table (Step 2) -------------------------------------------------------------
 .hb-table-wrap {
   background: $card;
   border: 1px solid $border;
@@ -603,7 +588,7 @@ $font-display: "Inter", system-ui, sans-serif;
   color: $ink-soft;
 }
 
-// Mobile: table becomes a stack of cards -------------------------------------
+// Mobile: ---------------------
 @media (max-width: 720px) {
   .hb-table {
     thead { display: none; }
@@ -640,7 +625,6 @@ $font-display: "Inter", system-ui, sans-serif;
   }
 }
 
-// Summary (Step 3) -------------------------------------------------------------
 .hb-summary-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -780,7 +764,6 @@ $font-display: "Inter", system-ui, sans-serif;
   }
 }
 
-// Loading overlay ---------------------------------------------------------------
 .hb-loading {
   position: fixed;
   inset: 0;
@@ -807,7 +790,6 @@ $font-display: "Inter", system-ui, sans-serif;
   animation: hbSpin 0.7s linear infinite;
 }
 
-// Toast --------------------------------------------------------------------------
 .hb-toast {
   position: fixed;
   bottom: 24px;
@@ -832,7 +814,6 @@ $font-display: "Inter", system-ui, sans-serif;
   }
 }
 
-// Print / PDF export ---------------------------------------------------------------
 @media print {
   .hb__masthead,
   .hb-stepper,

@@ -242,7 +242,6 @@ export default function HotelBooking() {
     if (toastTimer.current) clearTimeout(toastTimer.current);
   }, []);
 
-  // ---- Step 1 ---------------------------------------------------------------
   const filledCount = useMemo(
     () => Object.values(config).filter((v) => v !== "").length,
     [config]
@@ -269,8 +268,6 @@ export default function HotelBooking() {
       return;
     }
     dispatch({ type: "SET_BUSY", isBusy: true, label: "Checking availability…" });
-    // Brief, deliberate pause so the transition reads as real work being done
-    // rather than an instant, jarring jump between steps.
     setTimeout(() => {
       const nextSelections = buildDailySelections(config, dailySelections);
       dispatch({ type: "GO_TO_STEP", step: 2, dailySelections: nextSelections });
@@ -278,7 +275,6 @@ export default function HotelBooking() {
     }, 500);
   };
 
-  // ---- Step 2 ---------------------------------------------------------------
   const destinationHotels = hotels[config.destination] || [];
   const destinationMeals = meals[config.destination] || { lunch: [], dinner: [] };
   const boardType: BoardTypeCode | "" = config.boardType;
@@ -324,7 +320,6 @@ export default function HotelBooking() {
     }, 450);
   };
 
-  // ---- Pricing ----------------------------------------------------------------
   const priceBreakdown: PriceBreakdownRow[] = useMemo(() => {
     return dailySelections.map((row) => {
       const hotel = findHotel(config.destination, row.hotelId);
