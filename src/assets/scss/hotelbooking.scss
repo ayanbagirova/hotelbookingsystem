@@ -1,0 +1,863 @@
+// ---------------------------------------------------------------------------
+// Hotel Booking — visual identity
+//
+// Clean, light SaaS form: soft periwinkle page background, a single white
+// rounded card, bold sans-serif labels, thin-bordered inputs, red required
+// marks, and simple outline radios — matching the supplied reference design.
+// ---------------------------------------------------------------------------
+
+// Tokens ----------------------------------------------------------------
+$page-bg: #E4EAF7;      // soft periwinkle backdrop
+$card: #FFFFFF;
+$ink: #1F2430;           // headings, primary text
+$ink-soft: #6B7488;      // secondary text, hints
+$border: #DCE1EC;
+$border-focus: #97A6D9;
+$primary: #2F3B66;       // deep indigo — buttons, active states
+$primary-soft: #EEF1FB;
+$required: #E14545;
+$success: #1E8A63;
+$radius-lg: 24px;
+$radius-md: 12px;
+$radius-sm: 8px;
+
+$font-body: "Inter", system-ui, -apple-system, sans-serif;
+$font-display: "Inter", system-ui, sans-serif;
+
+@media (prefers-reduced-motion: no-preference) {
+  .hb-fade-in {
+    animation: hbFadeIn 0.3s ease both;
+  }
+}
+
+@keyframes hbFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes hbSpin {
+  to { transform: rotate(360deg); }
+}
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.hb {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 40px 20px 64px;
+  font-family: $font-body;
+  color: $ink;
+  background: $page-bg;
+  min-height: 100%;
+
+  @media (max-width: 640px) {
+    padding: 24px 12px 48px;
+  }
+}
+
+// Masthead ----------------------------------------------------------------
+.hb__masthead {
+  text-align: center;
+  margin-bottom: 24px;
+
+  h1 {
+    font-family: $font-display;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 4px 0 6px;
+    color: $ink;
+
+    @media (max-width: 640px) {
+      font-size: 24px;
+    }
+  }
+}
+
+.hb-eyebrow {
+  display: inline-block;
+  font-size: 14px;
+  color: $ink-soft;
+  font-weight: 500;
+}
+
+// Stepper ----------------------------------------------------------------
+.hb-stepper {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 0;
+}
+
+.hb-stepper__item {
+  display: flex;
+  align-items: center;
+  flex: 1;
+
+  &:last-child {
+    flex: 0 0 auto;
+  }
+}
+
+.hb-stepper__button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px 0;
+  font-family: $font-body;
+
+  &:disabled {
+    cursor: default;
+  }
+}
+
+.hb-stepper__num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  font-size: 12.5px;
+  font-weight: 700;
+  border: 1.5px solid $border;
+  color: $ink-soft;
+  background: $card;
+  transition: all 0.2s ease;
+}
+
+.hb-stepper__label {
+  font-size: 13px;
+  color: $ink-soft;
+  font-weight: 500;
+  white-space: nowrap;
+
+  @media (max-width: 560px) {
+    display: none;
+  }
+}
+
+.hb-stepper__item--current {
+  .hb-stepper__num {
+    border-color: $primary;
+    background: $primary;
+    color: #fff;
+  }
+  .hb-stepper__label {
+    color: $primary;
+    font-weight: 700;
+  }
+}
+
+.hb-stepper__item--done {
+  .hb-stepper__num {
+    border-color: $success;
+    background: $success;
+    color: #fff;
+  }
+  .hb-stepper__label {
+    color: $success;
+  }
+}
+
+.hb-stepper__connector {
+  flex: 1;
+  height: 1.5px;
+  background: $border;
+  margin: 0 10px;
+}
+
+// Card shell shared by all steps ---------------------------------------------
+.hb-card,
+.hb-form-card {
+  background: $card;
+  border-radius: $radius-lg;
+  box-shadow: 0 1px 2px rgba(31, 36, 48, 0.03), 0 16px 40px -22px rgba(31, 36, 48, 0.25);
+  border: 1px solid $border;
+}
+
+.hb-card {
+  padding: 22px 24px;
+  margin-bottom: 20px;
+
+  &__title {
+    font-family: $font-display;
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0 0 14px;
+    color: $ink;
+  }
+
+  &--info {
+    background: $primary-soft;
+    border-color: transparent;
+    font-size: 13.5px;
+    color: $ink;
+  }
+}
+
+.hb-card--saved {
+  border-style: dashed;
+}
+
+// Step 1 form card -----------------------------------------------------------
+.hb-form-card {
+  position: relative;
+  padding: 34px 34px 30px;
+  overflow: hidden;
+
+  @media (max-width: 640px) {
+    padding: 24px 18px 22px;
+  }
+}
+
+.hb-form-card__progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: $border;
+
+  span {
+    display: block;
+    height: 100%;
+    background: $primary;
+    transition: width 0.3s ease;
+  }
+}
+
+.hb-field-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px 28px;
+  margin-bottom: 24px;
+
+  @media (max-width: 560px) {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+.hb-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
+  label {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: $ink;
+  }
+
+  select,
+  input {
+    appearance: none;
+    border: 1px solid $border;
+    border-radius: $radius-sm;
+    background: $card;
+    font-family: $font-body;
+    font-size: 14px;
+    color: $ink;
+    padding: 11px 14px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+    &::placeholder {
+      color: #A6ADBD;
+    }
+
+    &:focus-visible {
+      outline: none;
+      border-color: $border-focus;
+      box-shadow: 0 0 0 3px rgba(151, 166, 217, 0.28);
+    }
+  }
+
+  &--error select,
+  &--error input {
+    border-color: $required;
+  }
+
+  &--full {
+    grid-column: 1 / -1;
+  }
+}
+
+.hb-required {
+  color: $required;
+}
+
+.hb-field__hint {
+  font-size: 12px;
+  color: $ink-soft;
+}
+
+.hb-error-text {
+  font-size: 12px;
+  color: $required;
+  font-weight: 600;
+}
+
+// Radio list (board type) ------------------------------------------------------
+.hb-radio-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.hb-radio-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  border: 1px solid $border;
+  border-radius: $radius-md;
+  padding: 13px 16px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+
+  input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  &:hover {
+    border-color: darken($border, 14%);
+  }
+
+  &--checked {
+    border-color: $primary;
+    background: $primary-soft;
+
+    .hb-radio-option__dot {
+      border-color: $primary;
+
+      &::after {
+        transform: scale(1);
+      }
+    }
+  }
+}
+
+.hb-radio-option__dot {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid $border;
+  margin-top: 1px;
+  position: relative;
+  background: $card;
+  transition: border-color 0.15s ease;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border-radius: 50%;
+    background: $primary;
+    transform: scale(0);
+    transition: transform 0.12s ease;
+  }
+}
+
+.hb-radio-option__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hb-radio-option__name {
+  font-weight: 700;
+  font-size: 14px;
+  color: $ink;
+}
+
+.hb-radio-option__code {
+  font-weight: 500;
+  color: $ink-soft;
+  font-size: 12.5px;
+}
+
+.hb-radio-option__desc {
+  font-size: 12.5px;
+  color: $ink-soft;
+  line-height: 1.4;
+}
+
+// Footer bar ----------------------------------------------------------------
+.hb-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+
+  @media (max-width: 560px) {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+}
+
+.hb-footer__end {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+
+  @media (max-width: 560px) {
+    flex-direction: column;
+  }
+}
+
+.hb-footer__status {
+  font-size: 13px;
+  color: $ink-soft;
+  font-weight: 500;
+
+  &--ready {
+    color: $success;
+    font-weight: 700;
+  }
+}
+
+.hb-btn {
+  font-family: $font-body;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px 24px;
+  border-radius: $radius-sm;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease, opacity 0.12s ease;
+
+  &:active {
+    transform: scale(0.97);
+  }
+
+  &--primary {
+    background: $primary;
+    color: #fff;
+    box-shadow: 0 8px 20px -10px rgba(47, 59, 102, 0.6);
+
+    &:hover:not(:disabled) {
+      background: lighten($primary, 6%);
+    }
+
+    &:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+  }
+
+  &--ghost {
+    background: $card;
+    color: $ink;
+    border: 1px solid $border;
+
+    &:hover {
+      border-color: $primary;
+      color: $primary;
+    }
+  }
+
+  @media (max-width: 560px) {
+    width: 100%;
+  }
+}
+
+// Saved trips list -------------------------------------------------------------
+.hb-saved-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hb-saved-list__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid $border;
+  border-radius: $radius-sm;
+  padding: 4px 4px 4px 14px;
+}
+
+.hb-saved-list__load {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px 0;
+  text-align: left;
+}
+
+.hb-saved-list__label {
+  font-size: 13px;
+  font-weight: 700;
+  color: $ink;
+}
+
+.hb-saved-list__meta {
+  font-size: 11px;
+  color: $ink-soft;
+  white-space: nowrap;
+}
+
+.hb-saved-list__delete {
+  background: none;
+  border: none;
+  font-size: 18px;
+  color: $ink-soft;
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+
+  &:hover {
+    background: $page-bg;
+    color: $required;
+  }
+}
+
+// Table (Step 2) -------------------------------------------------------------
+.hb-table-wrap {
+  background: $card;
+  border: 1px solid $border;
+  border-radius: $radius-lg;
+  overflow: hidden;
+}
+
+.hb-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th {
+    text-align: left;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: $ink-soft;
+    padding: 14px 18px;
+    background: $primary-soft;
+    border-bottom: 1px solid $border;
+  }
+
+  td {
+    padding: 12px 18px;
+    border-bottom: 1px solid $border;
+    vertical-align: middle;
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+
+  select {
+    width: 100%;
+    font-family: $font-body;
+    font-size: 13.5px;
+    padding: 8px 10px;
+    border: 1px solid $border;
+    border-radius: $radius-sm;
+    background: $card;
+    color: $ink;
+
+    &:disabled {
+      background: $page-bg;
+      color: #ABB2C4;
+    }
+
+    &:focus-visible {
+      outline: none;
+      border-color: $border-focus;
+      box-shadow: 0 0 0 3px rgba(151, 166, 217, 0.28);
+    }
+  }
+}
+
+.hb-table__day-num {
+  display: block;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.hb-table__day-date {
+  display: block;
+  font-size: 11.5px;
+  color: $ink-soft;
+}
+
+// Mobile: table becomes a stack of cards -------------------------------------
+@media (max-width: 720px) {
+  .hb-table {
+    thead { display: none; }
+
+    tr {
+      display: block;
+      padding: 14px 16px;
+    }
+
+    td {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: none;
+
+      &::before {
+        content: attr(data-label);
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: $ink-soft;
+        font-weight: 600;
+        flex: 0 0 70px;
+      }
+
+      select { flex: 1; }
+    }
+
+    tr:not(:last-child) {
+      border-bottom: 1px solid $border;
+    }
+  }
+}
+
+// Summary (Step 3) -------------------------------------------------------------
+.hb-summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+
+  @media (max-width: 720px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.hb-deflist {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 16px;
+  margin: 0;
+
+  dt {
+    font-size: 12px;
+    color: $ink-soft;
+    font-weight: 600;
+  }
+
+  dd {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+  }
+}
+
+.hb-muted {
+  color: $ink-soft;
+  font-weight: 400;
+}
+
+.hb-daily-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 320px;
+  overflow-y: auto;
+
+  li {
+    border: 1px solid $border;
+    border-radius: $radius-sm;
+    padding: 10px 12px;
+  }
+}
+
+.hb-daily-list__head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: $ink-soft;
+  margin-bottom: 4px;
+}
+
+.hb-daily-list__hotel {
+  font-weight: 700;
+  font-size: 13.5px;
+  margin-bottom: 4px;
+}
+
+.hb-daily-list__meals {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.hb-tag {
+  font-size: 11px;
+  background: $primary-soft;
+  color: $primary;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+
+  &--muted {
+    background: $page-bg;
+    color: $ink-soft;
+  }
+}
+
+.hb-card--price {
+  border: 1px solid $primary;
+}
+
+.hb-price-table-wrap {
+  overflow-x: auto;
+}
+
+.hb-price-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+
+  th {
+    text-align: left;
+    font-size: 11px;
+    text-transform: uppercase;
+    color: $ink-soft;
+    padding: 8px 10px;
+    border-bottom: 1px solid $border;
+  }
+
+  td {
+    padding: 8px 10px;
+    border-bottom: 1px solid $border;
+  }
+
+  &__total {
+    font-weight: 700;
+  }
+}
+
+.hb-grand-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 2px solid $primary;
+
+  span {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: $ink-soft;
+    font-weight: 600;
+  }
+
+  strong {
+    font-size: 26px;
+    color: $ink;
+  }
+}
+
+// Loading overlay ---------------------------------------------------------------
+.hb-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: rgba(31, 36, 48, 0.35);
+  backdrop-filter: blur(2px);
+  color: #fff;
+  font-family: $font-body;
+  font-weight: 600;
+  font-size: 14px;
+  animation: hbFadeIn 0.15s ease both;
+}
+
+.hb-loading__spinner {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  animation: hbSpin 0.7s linear infinite;
+}
+
+// Toast --------------------------------------------------------------------------
+.hb-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 600;
+  box-shadow: 0 12px 30px -12px rgba(31, 36, 48, 0.4);
+  animation: hbFadeIn 0.2s ease both;
+
+  &--success {
+    background: $success;
+    color: #fff;
+  }
+
+  &--error {
+    background: $required;
+    color: #fff;
+  }
+}
+
+// Print / PDF export ---------------------------------------------------------------
+@media print {
+  .hb__masthead,
+  .hb-stepper,
+  .hb-no-print {
+    display: none !important;
+  }
+
+  .hb {
+    max-width: 100%;
+    padding: 0;
+    background: #fff;
+  }
+
+  .hb-print-area {
+    animation: none !important;
+  }
+
+  .hb-card,
+  .hb-table-wrap {
+    border: 1px solid #ccc;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  .hb-summary-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
